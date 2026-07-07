@@ -1,0 +1,211 @@
+<!-- Created with Jaspersoft Studio version 7.0.6.final using JasperReports Library version 7.0.6-5d2a603fdc6b3db8f842a83383e594f41891534d  -->
+<jasperReport name="HotelBillReport" language="java" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="07532b8a-4c27-46e7-ad2d-999c29757ed6">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Hotel Billing Adapter"/>
+	<dataset name="RoomDataset" uuid="d4ffb224-418f-4d10-8a05-fae2fb07b8b9">
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Hotel Billing Adapter"/>
+		<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+		<parameter name="p_booking_id" class="java.lang.Integer"/>
+		<query language="sql"><![CDATA[SELECT r.room_no, r.room_type, r.price_per_night 
+FROM room r
+JOIN room_booking rb ON r.room_no = rb.room_no
+WHERE rb.booking_id = $P{p_booking_id}]]></query>
+		<field name="room_no" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="room_no"/>
+			<property name="com.jaspersoft.studio.field.label" value="room_no"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="room"/>
+		</field>
+		<field name="room_type" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="room_type"/>
+			<property name="com.jaspersoft.studio.field.label" value="room_type"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="room"/>
+		</field>
+		<field name="price_per_night" class="java.lang.Double">
+			<property name="com.jaspersoft.studio.field.name" value="price_per_night"/>
+			<property name="com.jaspersoft.studio.field.label" value="price_per_night"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="room"/>
+		</field>
+	</dataset>
+	<dataset name="ServiceDataset" uuid="9e26ce92-be32-42e2-b766-a1ee627d28ac">
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Hotel Billing Adapter"/>
+		<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+		<parameter name="p_booking_id" class="java.lang.Integer"/>
+		<query language="sql"><![CDATA[SELECT s.service_name, s.price 
+FROM service s
+JOIN booking_service bs ON s.service_id = bs.service_id
+WHERE bs.booking_id = $P{p_booking_id}]]></query>
+		<field name="service_name" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="service_name"/>
+			<property name="com.jaspersoft.studio.field.label" value="service_name"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="service"/>
+		</field>
+		<field name="price" class="java.math.BigDecimal">
+			<property name="com.jaspersoft.studio.field.name" value="price"/>
+			<property name="com.jaspersoft.studio.field.label" value="price"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="service"/>
+		</field>
+	</dataset>
+	<parameter name="p_main_booking_id" class="java.lang.Integer"/>
+	<query language="SQL"><![CDATA[SELECT 
+    rb.booking_id,
+    c.name AS customer_name,
+    rb.check_in_date,
+    rb.room_no,
+    r.room_type,
+    r.price_per_night,
+    s.service_name,
+    s.price AS service_price,
+    (IFNULL(r.price_per_night, 0) + IFNULL((
+        SELECT SUM(s2.price) 
+        FROM booking_service bs2
+        JOIN service s2 ON bs2.service_id = s2.service_id
+        WHERE bs2.booking_id = rb.booking_id
+    ), 0)) AS grand_total
+FROM room_booking rb
+JOIN customer c ON rb.customer_id = c.customer_id
+JOIN room r ON rb.room_no = r.room_no
+LEFT JOIN booking_service bs ON rb.booking_id = bs.booking_id
+LEFT JOIN service s ON bs.service_id = s.service_id
+WHERE rb.booking_id = $P{p_main_booking_id}]]></query>
+	<field name="booking_id" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="booking_id"/>
+		<property name="com.jaspersoft.studio.field.label" value="booking_id"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="room_booking"/>
+	</field>
+	<field name="customer_name" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="name"/>
+		<property name="com.jaspersoft.studio.field.label" value="customer_name"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="customer"/>
+	</field>
+	<field name="check_in_date" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="check_in_date"/>
+		<property name="com.jaspersoft.studio.field.label" value="check_in_date"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="room_booking"/>
+	</field>
+	<field name="room_no" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="room_no"/>
+		<property name="com.jaspersoft.studio.field.label" value="room_no"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="room_booking"/>
+	</field>
+	<field name="room_type" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="room_type"/>
+		<property name="com.jaspersoft.studio.field.label" value="room_type"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="room"/>
+	</field>
+	<field name="price_per_night" class="java.lang.Double">
+		<property name="com.jaspersoft.studio.field.name" value="price_per_night"/>
+		<property name="com.jaspersoft.studio.field.label" value="price_per_night"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="room"/>
+	</field>
+	<field name="service_name" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="service_name"/>
+		<property name="com.jaspersoft.studio.field.label" value="service_name"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="service"/>
+	</field>
+	<field name="service_price" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="price"/>
+		<property name="com.jaspersoft.studio.field.label" value="service_price"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="service"/>
+	</field>
+	<field name="grand_total" class="java.lang.Double">
+		<property name="com.jaspersoft.studio.field.name" value="grand_total"/>
+		<property name="com.jaspersoft.studio.field.label" value="grand_total"/>
+	</field>
+	<background splitType="Stretch"/>
+	<title height="105" splitType="Stretch">
+		<element kind="staticText" uuid="0b227ee1-2ff4-4ec4-8d29-3ac78a6f4b19" x="146" y="26" width="262" height="30" fontName="Times New Roman" fontSize="25.0" bold="true" italic="false" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Grand Hotel Paradies]]></text>
+		</element>
+		<element kind="staticText" uuid="93a84000-87db-40af-811a-b9a54448571f" x="195" y="56" width="165" height="19">
+			<text><![CDATA[No 41 Rajapihilla Mawatha, Kandy.]]></text>
+		</element>
+		<element kind="staticText" uuid="7c8d2542-ee7d-48f1-8bbd-7e261b98b4c7" x="187" y="75" width="180" height="14">
+			<text><![CDATA[Contact No: 0812050909 /  0704801022]]></text>
+		</element>
+		<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.FreeLayout"/>
+	</title>
+	<pageHeader height="105" splitType="Stretch"/>
+	<columnHeader height="133" splitType="Stretch">
+		<element kind="textField" uuid="d1c12ee7-3d6f-4338-8254-6d27ede86515" x="90" y="40" width="91" height="23">
+			<expression><![CDATA[$F{customer_name}]]></expression>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="d8a1c26a-a80a-4f2f-a6f6-c503791e23b4"/>
+		</element>
+		<element kind="textField" uuid="7d67d551-14e6-412c-ac5d-c0f1c06a5bac" x="87" y="89" width="75" height="19">
+			<expression><![CDATA[$F{room_no}]]></expression>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="470bb879-42a1-4b7a-8207-39e509e6ea99"/>
+		</element>
+		<element kind="textField" uuid="b95b9f45-28b8-4867-b1b7-2b6a9d216126" x="86" y="107" width="75" height="16">
+			<expression><![CDATA[$F{room_type}]]></expression>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="70e0044f-8d7b-45b1-9957-835b512a29e5"/>
+		</element>
+		<element kind="textField" uuid="a7895d51-1329-4574-a8b1-15f227ff5034" x="434" y="40" width="96" height="22">
+			<expression><![CDATA[$F{price_per_night}]]></expression>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="1b542fe0-5666-4154-bb7b-1bd992274e48"/>
+		</element>
+		<element kind="staticText" uuid="500979b4-8f7f-4282-9472-034ec7a9571d" x="398" y="41" width="36" height="20">
+			<text><![CDATA[Price: ]]></text>
+		</element>
+		<element kind="staticText" uuid="0575eef4-876b-4546-8535-fca664afe597" x="8" y="39" width="77" height="24">
+			<text><![CDATA[Customer Name: ]]></text>
+		</element>
+		<element kind="staticText" uuid="0a9a6b4b-d393-4495-92c8-9186f790be08" x="15" y="89" width="71" height="18">
+			<text><![CDATA[Room No: ]]></text>
+		</element>
+		<element kind="staticText" uuid="a2ffbafa-281b-4eac-9342-68d0d7bd5d74" x="15" y="107" width="71" height="16">
+			<text><![CDATA[Room Type: ]]></text>
+		</element>
+		<element kind="textField" uuid="82ab31c7-6f0c-4476-962e-cfb70087e38a" x="67" y="13" width="110" height="20">
+			<expression><![CDATA[$P{p_main_booking_id}]]></expression>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="staticText" uuid="a8cfd8a3-f9ea-4fb5-a895-e96cdd830b58" x="398" y="11" width="36" height="20">
+			<text><![CDATA[Date: ]]></text>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="textField" uuid="8b1cc981-bbf8-4bc9-aa64-df5706bf7985" x="434" y="11" width="86" height="20">
+			<expression><![CDATA[$F{check_in_date}]]></expression>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="staticText" uuid="2054c8ac-cacd-495a-b79e-832c67b1a916" x="12" y="14" width="52" height="18">
+			<text><![CDATA[Invoice No: ]]></text>
+			<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+	</columnHeader>
+	<detail>
+		<band height="30" splitType="Stretch">
+			<element kind="textField" uuid="144765ff-fef1-41b5-b803-2f6e68a8ad4f" x="443" y="5" width="89" height="14">
+				<expression><![CDATA[$F{service_price}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="281a4099-176a-40b0-b30e-b63501b71f7b"/>
+				<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			</element>
+			<element kind="staticText" uuid="cab0009c-4890-4c33-b839-a63277f746ac" x="400" y="5" width="39" height="14">
+				<text><![CDATA[Price: ]]></text>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			</element>
+			<element kind="textField" uuid="8a3cd189-39d8-44f9-9a9b-1a3d5486cc04" x="90" y="7" width="87" height="14">
+				<expression><![CDATA[$F{service_name}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="e2ed44f4-710d-4e18-80a4-5ca503284a1c"/>
+			</element>
+			<element kind="staticText" uuid="74a8ffda-4236-46c1-99eb-8d17f9043a99" x="15" y="7" width="71" height="14">
+				<text><![CDATA[Service name: ]]></text>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			</element>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</band>
+	</detail>
+	<columnFooter splitType="Stretch"/>
+	<pageFooter height="49" splitType="Stretch">
+		<element kind="textField" uuid="bcc9616d-f6e9-41b3-9de5-7e418df3e316" x="471" y="12" width="76" height="18">
+			<expression><![CDATA[$F{grand_total}]]></expression>
+		</element>
+		<element kind="staticText" uuid="c7f0a197-5443-48e8-b622-f4e46e9157b8" x="384" y="12" width="81" height="19">
+			<text><![CDATA[Grand Total (Rs): ]]></text>
+		</element>
+		<property name="com.jaspersoft.studio.unit.height" value="px"/>
+	</pageFooter>
+	<summary height="26" splitType="Stretch"/>
+</jasperReport>
