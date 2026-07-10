@@ -1,4 +1,4 @@
-
+//GEN-LINE:variables
 package view;
 import controller.DBConnection;
 import exception.InvalidQuantityException;
@@ -22,7 +22,7 @@ public class Service_Form extends javax.swing.JFrame {
 
  
     @SuppressWarnings("unchecked")
-    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">                          
     private void initComponents() {
 
         jPanel1 = new javax.swing.JPanel();
@@ -125,7 +125,7 @@ public class Service_Form extends javax.swing.JFrame {
         );
 
         pack();
-    }// </editor-fold>//GEN-END:initComponents
+    }// </editor-fold>                        
 
     public void loadServices(){
         PreparedStatement pstatement = null;
@@ -185,7 +185,7 @@ public class Service_Form extends javax.swing.JFrame {
             try{if(con != null) con.close();}catch(Exception e){}
         }
     }
-    private void addBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addBtnActionPerformed
+    private void addBtnActionPerformed(java.awt.event.ActionEvent evt) {                                       
         // TODO add your handling code here:
         if(bookIDCombo.getSelectedIndex() <= 0){
             JOptionPane.showMessageDialog(this, "Please select a valid Booking ID");
@@ -259,9 +259,9 @@ public class Service_Form extends javax.swing.JFrame {
             try { if(pstatementInsert != null) pstatementInsert.close(); } catch(Exception e){}
             try { if(con != null) con.close(); } catch(Exception e){}  
         }
-    }//GEN-LAST:event_addBtnActionPerformed
+    }                                      
 
-    private void serviceComboActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_serviceComboActionPerformed
+    private void serviceComboActionPerformed(java.awt.event.ActionEvent evt) {                                             
         // TODO add your handling code here:
         if(serviceCombo.getSelectedIndex() <= 0){
             priceBox.setText("");
@@ -288,9 +288,9 @@ public class Service_Form extends javax.swing.JFrame {
         }catch(Exception e){
             JOptionPane.showMessageDialog(this, "Error fetching error: " + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
-    }//GEN-LAST:event_serviceComboActionPerformed
+    }                                            
 
-    private void qtyBoxActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_qtyBoxActionPerformed
+    private void qtyBoxActionPerformed(java.awt.event.ActionEvent evt) {                                       
         // TODO add your handling code here:
         String qtyText = qtyBox.getText().trim();
         String priceText = priceBox.getText().trim();
@@ -308,14 +308,14 @@ public class Service_Form extends javax.swing.JFrame {
         }catch (NumberFormatException e){
             totalBox.setText("");
         }
-    }//GEN-LAST:event_qtyBoxActionPerformed
+    }                                      
 
-    private void backBtn1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backBtn1ActionPerformed
+    private void backBtn1ActionPerformed(java.awt.event.ActionEvent evt) {                                         
         // TODO add your handling code here:
         Dashboard dash = new Dashboard();
         dash.setVisible(true);
         this.dispose();
-    }//GEN-LAST:event_backBtn1ActionPerformed
+    }                                        
 
     /**
      * @param args the command line arguments
@@ -342,7 +342,7 @@ public class Service_Form extends javax.swing.JFrame {
         java.awt.EventQueue.invokeLater(() -> new Service_Form().setVisible(true));
     }
 
-    // Variables declaration - do not modify//GEN-BEGIN:variables
+    // Variables declaration - do not modify                     
     private javax.swing.JButton addBtn;
     private javax.swing.JButton backBtn1;
     private javax.swing.JComboBox<String> bookIDCombo;
@@ -358,5 +358,5 @@ public class Service_Form extends javax.swing.JFrame {
     private javax.swing.JComboBox<String> serviceCombo;
     private javax.swing.JLabel total;
     private javax.swing.JTextField totalBox;
-    // End of variables declaration//GEN-END:variables
+    // End of variables declaration                   
 }
